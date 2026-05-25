@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="Stopwatch.jpg" type="image/x-icon">
+</head>
+<body>
+    <div class="main">
+         <div class="sub-main">
+            <h1>Stopwatch</h1>
+            <p class="structure">
+           <span id="minutes">00</span>:<span id="seconds">00</span>:<span id="tens">00</span>
+            </p>
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+         </div>
+         <div class="sub1">
+            <p>Developed By CoderGroup Network</p>
+            <h6>Micklin CoderGroup</h6>
+         </div>
+    </div>
+
+    
+</body>
+<script>
+        window.onload = function() {
+        let minutes = 0;
+        let seconds = 0;
+        let tens = 0;
+        let appendMinutes = document.querySelector("#minutes");
+        let appendTens = document.querySelector("#tens");
+        let appendSeconds = document.querySelector("#seconds");
+        let startBtn = document.querySelector("#start");
+        let pauseBtn = document.querySelector("#pause");
+        let resetBtn = document.querySelector("#reset");
+        let Interval;
+
+         const startTimer = () => {
+            tens++
+            if (tens <= 9){
+                appendTens.innerHTML = "0" + tens;
+            }
+            if (tens > 9){
+                appendTens.innerHTML = tens;
+            }
+            if (tens > 99) {
+                seconds++;
+                appendSeconds.innerHTML = "0" + seconds;
+                tens = 0;
+                appendTens.innerHTML = "0" + 0;
+            }
+            if (seconds > 9){
+                appendSeconds.innerHTML = seconds;
+            }
+
+            if (seconds > 59){
+                minutes++
+                appendMinutes.innerHTML = "0" + minutes;
+                seconds = 0;
+                appendSeconds.innerHTML = "0" + 0;
+
+            }
+        };
+
+        startBtn.onclick = () => {
+            clearInterval(Interval);
+            Interval = setInterval(startTimer, 10);
+        };
+
+        pauseBtn.onclick = () => {
+            clearInterval(Interval)
+        };
+
+        resetBtn.onclick = () => {
+            clearInterval(Interval)
+            tens = "00"
+            seconds = "00"
+            minutes = "00"
+            appendTens.innerHTML = tens
+            appendSeconds.innerHTML = seconds
+            appendMinutes.innerHTML = minutes
+        };
+
+        };
+       
+
+       
+    </script>
+</html>
